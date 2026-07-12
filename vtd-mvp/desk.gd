@@ -45,7 +45,7 @@ func init_tarot_cards():
 		instance.find_child("Adverso").texture = texture
 		instance.position.x = x
 		x += d
-		instance.position.y = 50
+		instance.position.y = margin
 		cards.append(scene)
 
 func _process(delta: float) -> void:
