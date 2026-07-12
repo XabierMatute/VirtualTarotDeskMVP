@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cogyown4jp4xv"]
+
+[ext_resource type="Script" uid="uid://dbe58fri84qjd" path="res://desk.gd" id="1_ep8l3"]
+
+[node name="Desk" type="Node2D" unique_id=1265555507]
+script = ExtResource("1_ep8l3")
+
+[node name="ResetButton" type="Button" parent="." unique_id=1373708389]
+offset_left = 3.0
+offset_top = 611.0
+offset_right = 54.0
+offset_bottom = 642.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Reset"
+
+[node name="FlipButton" type="Button" parent="." unique_id=1180632108]
+offset_left = 65.0
+offset_top = 619.0
+offset_right = 101.0
+offset_bottom = 650.0
+text = "Flip"
+
+[connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="FlipButton" to="." method="_on_flip_button_pressed"]

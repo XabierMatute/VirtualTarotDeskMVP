@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bq6mftuxcptts"]
+
+[ext_resource type="Script" uid="uid://dgtbeggq64s8b" path="res://card.gd" id="1_q5obu"]
+[ext_resource type="Texture2D" uid="uid://bwxdbuc4sgrhi" path="res://tarot_free/monochrome/00.png" id="2_e484p"]
+[ext_resource type="Texture2D" uid="uid://vtau15vwtk7r" path="res://tarot_free/monochrome/back.png" id="2_q5obu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5obu"]
+size = Vector2(68, 108)
+
+[node name="Card" type="Node2D"]
+script = ExtResource("1_q5obu")
+
+[node name="Adverso" type="Sprite2D" parent="."]
+position = Vector2(36, 56)
+texture = ExtResource("2_e484p")
+
+[node name="Reverso" type="Sprite2D" parent="."]
+position = Vector2(36.5, 56.5)
+texture = ExtResource("2_q5obu")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(36.5, 56.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_q5obu")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 3.5
+offset_top = 2.5
+offset_right = 70.5
+offset_bottom = 113.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.9747271)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="gui_input" from="Control" to="." method="_on_control_gui_input"]
