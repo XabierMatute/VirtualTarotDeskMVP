@@ -5,22 +5,6 @@
 [node name="Desk" type="Node" unique_id=489179164]
 script = ExtResource("1_ep8l3")
 
-[node name="FlipButton" type="Button" parent="." unique_id=1180632108]
-visible = false
-offset_left = 65.0
-offset_top = 619.0
-offset_right = 101.0
-offset_bottom = 650.0
-text = "Flip"
-
-[node name="Control" type="Control" parent="." unique_id=290367027]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="ResetButton" type="Button" parent="." unique_id=1373708389]
 anchors_preset = 7
 anchor_left = 0.5
@@ -34,5 +18,4 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Reset"
 
-[connection signal="pressed" from="FlipButton" to="." method="_on_flip_button_pressed"]
 [connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]

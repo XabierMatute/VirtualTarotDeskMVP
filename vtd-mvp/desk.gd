@@ -32,11 +32,9 @@ extends Node
 func _ready() -> void:
 	init_tarot_cards()
 
-var cards = []
-
 func init_tarot_cards():
 	tarot_textures.shuffle()
-	var d : int = min((DisplayServer.window_get_size()[0] - tarot_back_textures.get_width() - margin) / (tarot_textures.size() - 1), tarot_back_textures.get_width() - margin)
+	var d : int = min((DisplayServer.window_get_size()[0] - tarot_back_textures.get_width() - margin) / max(tarot_textures.size()-1, 1), tarot_back_textures.get_width() - margin)
 	var x : int = margin
 	for texture in tarot_textures:
 		var scene = preload("res://card.tscn") # poía preloadear las cartas antes
@@ -46,7 +44,7 @@ func init_tarot_cards():
 		instance.position.x = x
 		x += d
 		instance.position.y = margin
-		cards.append(scene)
+		
 
 func _process(delta: float) -> void:
 	pass
@@ -54,7 +52,3 @@ func _process(delta: float) -> void:
 
 func _on_reset_button_pressed() -> void:
 		get_tree().reload_current_scene()
-
-func _on_flip_button_pressed() -> void:
-	for card in cards:
-		card.flip()
