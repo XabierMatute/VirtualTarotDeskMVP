@@ -1,7 +1,8 @@
 extends Node
 
 @export var margin : int = 10
-@export var decks_paths: Array[String] = []  # Array de rutas a las carpetas de texturas
+@export var decks_paths: Array[String] = []
+@export var card_size: Vector2i = Vector2i(73, 113)
 @onready var tarot_textures: Array[Texture2D] = []
 @onready var tarot_back_textures = preload("res://decks/jcanabal_monochrome_MA/Reverso.png")
 
@@ -23,8 +24,9 @@ func load_tarot_textures(dir_path: String) -> void:
 				var texture = load(dir_path + file_name) as Texture2D
 				if texture:
 					# Crear una copia escalada de la textura
-					var scaled_texture = scale_texture(texture, Vector2i(73, 113))
-					tarot_textures.append(scaled_texture)
+					#var scaled_texture = scale_texture(texture, card_size)
+					#tarot_textures.append(scaled_texture)
+					tarot_textures.append(texture)
 			file_name = dir.get_next()
 	else:
 		print("No se pudo abrir la carpeta: ", dir_path)
