@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://d1ttgvpj58elg"]
 
 [ext_resource type="Script" uid="uid://w8nf6dq76rob" path="res://card.gd" id="1_q5obu"]
-[ext_resource type="Texture2D" uid="uid://bwxdbuc4sgrhi" path="res://tarot_free/monochrome/00.png" id="2_e484p"]
-[ext_resource type="Texture2D" uid="uid://vtau15vwtk7r" path="res://tarot_free/monochrome/back.png" id="2_q5obu"]
+[ext_resource type="Texture2D" uid="uid://bwxdbuc4sgrhi" path="res://decks/jcanabal_monochrome_MA/Adverso/00.png" id="2_e484p"]
+[ext_resource type="Texture2D" uid="uid://vtau15vwtk7r" path="res://decks/jcanabal_monochrome_MA/Reverso.png" id="2_q5obu"]
 
 [node name="Card" type="Node2D" unique_id=1762995204]
 script = ExtResource("1_q5obu")
+autoflip = true
 
 [node name="Adverso" type="Sprite2D" parent="." unique_id=788631566]
+visible = false
 position = Vector2(36.5, 56.5)
 texture = ExtResource("2_e484p")
 

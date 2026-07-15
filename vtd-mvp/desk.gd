@@ -1,36 +1,46 @@
 extends Node
 
 @export var margin : int = 10
-
-@onready var tarot_textures = [
-	preload("res://tarot_free/monochrome/00.png"),
-	preload("res://tarot_free/monochrome/01.png"),
-	preload("res://tarot_free/monochrome/02.png"),
-	preload("res://tarot_free/monochrome/03.png"),
-	preload("res://tarot_free/monochrome/04.png"),
-	preload("res://tarot_free/monochrome/05.png"),
-	preload("res://tarot_free/monochrome/06.png"),
-	preload("res://tarot_free/monochrome/07.png"),
-	preload("res://tarot_free/monochrome/08.png"),
-	preload("res://tarot_free/monochrome/09.png"),
-	preload("res://tarot_free/monochrome/10.png"),
-	preload("res://tarot_free/monochrome/11.png"),
-	preload("res://tarot_free/monochrome/12.png"),
-	preload("res://tarot_free/monochrome/13.png"),
-	preload("res://tarot_free/monochrome/14.png"),
-	preload("res://tarot_free/monochrome/15.png"),
-	preload("res://tarot_free/monochrome/16.png"),
-	preload("res://tarot_free/monochrome/17.png"),
-	preload("res://tarot_free/monochrome/18.png"),
-	preload("res://tarot_free/monochrome/19.png"),
-	preload("res://tarot_free/monochrome/20.png"),
-	preload("res://tarot_free/monochrome/21.png")
-]
-
-@onready var tarot_back_textures = preload("res://tarot_free/monochrome/back.png")
+@export var decks_paths: Array[String] = []  # Array de rutas a las carpetas de texturas
+@onready var tarot_textures: Array[Texture2D] = []
+@onready var tarot_back_textures = preload("res://decks/jcanabal_monochrome_MA/Reverso.png")
 
 func _ready() -> void:
+	# Cargar texturas de todas las rutas definidas en decks_paths
+	for dir_path in decks_paths:
+		load_tarot_textures(dir_path)
 	init_tarot_cards()
+
+# Función para cargar y escalar texturas desde una ruta
+func load_tarot_textures(dir_path: String) -> void:
+	var dir = DirAccess.open(dir_path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if file_name.ends_with(".png") or file_name.ends_with(".jpg"):
+				# Cargar la textura original
+				var texture = load(dir_path + file_name) as Texture2D
+				if texture:
+					# Crear una copia escalada de la textura
+					var scaled_texture = scale_texture(texture, Vector2i(73, 113))
+					tarot_textures.append(scaled_texture)
+			file_name = dir.get_next()
+	else:
+		print("No se pudo abrir la carpeta: ", dir_path)
+
+# Función para escalar una textura a un tamaño específico
+func scale_texture(texture: Texture2D, new_size: Vector2i) -> Texture2D:
+	# Crear una imagen a partir de la textura
+	var image = texture.get_image()
+
+	# Redimensionar la imagen al nuevo tamaño
+	image.resize(new_size.x, new_size.y, Image.INTERPOLATE_TRILINEAR)
+
+	# Crear una nueva textura a partir de la imagen redimensionada
+	var scaled_texture = ImageTexture.create_from_image(image)
+	return scaled_texture
+
 
 func init_tarot_cards():
 	tarot_textures.shuffle()

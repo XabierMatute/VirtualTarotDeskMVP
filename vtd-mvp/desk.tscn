@@ -4,6 +4,7 @@
 
 [node name="Desk" type="Node" unique_id=489179164]
 script = ExtResource("1_ep8l3")
+decks_paths = Array[String](["res://decks/Milenial/", "res://decks/Kirby/", "res://decks/RWS/", "res://decks/jcanabal_monochrome_MA/Adverso/"])
 
 [node name="ResetButton" type="Button" parent="." unique_id=1373708389]
 anchors_preset = 7
