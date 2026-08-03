@@ -2,33 +2,36 @@
 
 [ext_resource type="Script" uid="uid://w8nf6dq76rob" path="res://card.gd" id="1_q5obu"]
 [ext_resource type="Texture2D" uid="uid://cmgdsc4dm0lbu" path="res://decks/Kirby/01 Kirby.png" id="2_e484p"]
-[ext_resource type="Texture2D" uid="uid://vtau15vwtk7r" path="res://decks/jcanabal_monochrome_MA/Reverso.png" id="2_q5obu"]
+[ext_resource type="Texture2D" uid="uid://cxk2358bnc0ve" path="res://decks/FNV/13.png" id="2_q5obu"]
 
-[node name="Card" type="Node2D" unique_id=1762995204]
-script = ExtResource("1_q5obu")
-card_size = Vector2(288, 494)
-
-[node name="Adverso" type="Sprite2D" parent="." unique_id=788631566]
-visible = false
-position = Vector2(36.5, 56.5)
-texture = ExtResource("2_e484p")
-
-[node name="Reverso" type="Sprite2D" parent="." unique_id=1562452368]
-position = Vector2(36.5, 56.5)
-texture = ExtResource("2_q5obu")
-
-[node name="Control" type="Control" parent="." unique_id=440833871]
+[node name="Card" type="Control" unique_id=440833871]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_right = 73.0
-offset_bottom = 113.0
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 200.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_q5obu")
+
+[node name="Reverso" type="TextureRect" parent="." unique_id=2086885895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+texture = ExtResource("2_q5obu")
+expand_mode = 1
 
-[connection signal="texture_changed" from="Adverso" to="." method="_on_adverso_texture_changed"]
-[connection signal="gui_input" from="Control" to="." method="_on_control_gui_input"]
+[node name="Adverso" type="TextureRect" parent="." unique_id=1917985508]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_e484p")
+expand_mode = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
